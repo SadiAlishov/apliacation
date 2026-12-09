@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="obsidian" data-animations="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Günay Design Studio — Texniki rəsm əsasında veb-interfeys dizaynı və interaktiv prototipləşdirmə platforması">
+  <title>Günay Design Studio — Texniki Rəsmdən Veb-İnterfeysə</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Açılış Animasiyası (Splash Screen) -->
+  <div id="splashScreen" class="splash-screen" role="status" aria-label="Günay Design Studio yüklənir">
+    <div class="splash-card">
+      <div class="splash-logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+          <rect x="4" y="4" width="40" height="40" rx="12" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M14 34L24 12L34 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 27H30.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="24" cy="12" r="2.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <h1 class="splash-title">Günay Design Studio</h1>
+      <p class="splash-subtitle">Texniki Rəsm → Veb-İnterfeys &amp; İnteraktiv Prototip</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Əsas Tətbiq Konteyneri -->
+  <div id="appShell" class="app-shell">
+    <!-- Üst Alət Paneli (Top Toolbar) -->
+    <header class="top-toolbar" role="banner">
+      <div class="toolbar-group toolbar-brand-group">
+        <button id="btnMobileLeftDrawer" class="icon-btn mobile-only" type="button" title="Alətlər və Laylar" aria-label="Alətlər və Laylar panelini aç">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-badge">
+          <span class="brand-icon" aria-hidden="true">G</span>
+          <div class="brand-text">
+            <span class="brand-name">Günay Design Studio</span>
+            <button id="btnProjectTitle" class="project-name-btn" type="button" title="Layihələri idarə et">
+              <span id="currentProjectName">Yeni Veb Maket</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-group toolbar-file-group">
+        <button id="btnNewProject" class="tool-btn" type="button" title="Yeni layihə yarat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span class="btn-label">Yeni</span>
+        </button>
+        <button id="btnOpenProjects" class="tool-btn" type="button" title="Layihələri aç və idarə et">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="btn-label">Aç</span>
+        </button>
+        <button id="btnSaveProject" class="tool-btn" type="button" title="Yadda saxla (Ctrl+S)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="btn-label">Saxla</span>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btnUndo" class="icon-btn" type="button" title="Geri al (Ctrl+Z)" aria-label="Geri al" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="btnRedo" class="icon-btn" type="button" title="Təkrarla (Ctrl+Shift+Z)" aria-label="Təkrarla" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-group toolbar-view-group">
+        <button id="btnZoomOut" class="icon-btn" type="button" title="Kiçilt (-)" aria-label="Kiçilt">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <button id="btnZoomReset" class="zoom-readout" type="button" title="100% miqyasa qaytar">100%</button>
+        <button id="btnZoomIn" class="icon-btn" type="button" title="Böyüt (+)" aria-label="Böyüt">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </button>
+        <button id="btnFitScreen" class="icon-btn" type="button" title="Ekrana sığdır" aria-label="Ekrana sığdır">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btnToggleGrid" class="icon-btn active" type="button" title="Grid (Şəbəkə)" aria-label="Grid aç/bağla">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <button id="btnToggleRuler" class="icon-btn active" type="button" title="Xətkeş (Ruler)" aria-label="Xətkeş aç/bağla">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 8.7l-6-6a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4z"/><line x1="7.5" y1="10.5" x2="9.5" y2="12.5"/><line x1="10.5" y1="7.5" x2="12.5" y2="9.5"/><line x1="13.5" y1="4.5" x2="15.5" y2="6.5"/></svg>
+        </button>
+        <button id="btnToggleSnap" class="icon-btn active" type="button" title="Grid-ə yapışdır (Snap)" aria-label="Snap aç/bağla">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15z"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-group toolbar-studios-group">
+        <button id="btnOpenColorStudio" class="tool-btn studio-pill" type="button" title="Xromotologiya — Rəng Studiyası">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+          <span class="btn-label">Rənglər</span>
+        </button>
+        <button id="btnOpenDesignPrinciples" class="tool-btn studio-pill" type="button" title="Dizayna Giriş — Prinsiplər və Sistemlər">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span class="btn-label">Prinsiplər</span>
+        </button>
+        <button id="btnOpenImageStudio" class="tool-btn studio-pill" type="button" title="Şəkil Redaktə Studiyası (Photoshop alətləri)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="btn-label">Şəkil</span>
+        </button>
+        <button id="btnOpenThemeStudio" class="icon-btn" type="button" title="Tema və Tənzimləmələr" aria-label="Tema və Tənzimləmələr">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-group toolbar-action-group">
+        <button id="btnPreview" class="tool-btn btn-accent" type="button" title="İnteraktiv Prototip və Responsive Önizləmə">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span class="btn-label">Önizləmə</span>
+        </button>
+        <button id="btnExport" class="tool-btn btn-primary" type="button" title="PNG, SVG və JSON ixracı">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label">İxrac</span>
+        </button>
+        <button id="btnMobileRightDrawer" class="icon-btn mobile-only" type="button" title="Xüsusiyyətlər paneli" aria-label="Xüsusiyyətlər panelini aç">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobil Panel Arxa Fon Örtüyü -->
+    <div id="mobileBackdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+    <!-- 3-Hissəli Əsas İş Sahəsi -->
+    <main class="workspace-main">
+      <!-- SOL PANEL: ALƏTLƏR, KOMPONENTLƏR, LAYLAR, TEXNİKİ RƏSM -->
+      <aside id="leftPanel" class="side-panel left-panel" aria-label="Alətlər və Laylar">
+        <div class="panel-tabs" role="tablist">
+          <button class="panel-tab active" data-left-tab="tools" role="tab" aria-selected="true" type="button">Alətlər</button>
+          <button class="panel-tab" data-left-tab="components" role="tab" aria-selected="false" type="button">UI</button>
+          <button class="panel-tab" data-left-tab="layers" role="tab" aria-selected="false" type="button">Laylar</button>
+          <button class="panel-tab" data-left-tab="drawing" role="tab" aria-selected="false" type="button">Çertyoj</button>
+        </div>
+
+        <!-- TAB 1: ALƏTLƏR, FORMALAR, MƏTN, QEYDLƏR -->
+        <section id="leftTabTools" class="panel-tab-content active" role="tabpanel">
+          <div class="panel-section">
+            <h2 class="section-heading">İş Alətləri</h2>
+            <div class="tool-grid-4">
+              <button class="canvas-tool-btn active" data-tool="select" type="button" title="Seçim və Sürükləmə (V)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                <span>Seç</span>
+              </button>
+              <button class="canvas-tool-btn" data-tool="pan" type="button" title="Canvas-ı sürüşdür (H)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                <span>Əl</span>
+              </button>
+              <button class="canvas-tool-btn" data-tool="measure" type="button" title="Məsafə ölç (M)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M12 10v4"/></svg>
+                <span>Ölçü</span>
+              </button>
+              <button class="canvas-tool-btn" data-tool="calibrate" type="button" title="Miqyas kalibrlə (K)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span>Miqyas</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Formalar (Shapes)</h2>
+            <div class="tool-grid-3">
+              <button class="insert-item-btn" data-insert-shape="rectangle" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+                <span>Düzbucaqlı</span>
+              </button>
+              <button class="insert-item-btn" data-insert-shape="circle" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+                <span>Dairə</span>
+              </button>
+              <button class="insert-item-btn" data-insert-shape="line" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+                <span>Xətt</span>
+              </button>
+              <button class="insert-item-btn" data-insert-shape="arrow" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Ox</span>
+              </button>
+              <button class="insert-item-btn" data-insert-shape="polygon" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 9 18 21 6 21 2 9"/></svg>
+                <span>Çoxbucaqlı</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Mətn Alətləri</h2>
+            <div class="tool-grid-2">
+              <button class="insert-item-btn compact" data-insert-text="heading" type="button"><span>H1</span> Başlıq</button>
+              <button class="insert-item-btn compact" data-insert-text="subtitle" type="button"><span>H2</span> Alt başlıq</button>
+              <button class="insert-item-btn compact" data-insert-text="paragraph" type="button"><span>P</span> Paraqraf</button>
+              <button class="insert-item-btn compact" data-insert-text="label" type="button"><span>L</span> Etiket</button>
+              <button class="insert-item-btn compact" data-insert-text="caption" type="button"><span>C</span> Açıqlama</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Texniki Qeydlər (Annotation)</h2>
+            <div class="annotation-presets">
+              <button class="chip-btn" data-insert-annotation="Header sahəsi" type="button">+ Header sahəsi</button>
+              <button class="chip-btn" data-insert-annotation="Navigation sahəsi" type="button">+ Navigation</button>
+              <button class="chip-btn" data-insert-annotation="Content area" type="button">+ Content area</button>
+              <button class="chip-btn" data-insert-annotation="Sidebar" type="button">+ Sidebar</button>
+              <button class="chip-btn" data-insert-annotation="Footer" type="button">+ Footer</button>
+              <button class="chip-btn" data-insert-annotation="Button placement" type="button">+ Button yeri</button>
+              <button class="chip-btn" data-insert-annotation="Image placement" type="button">+ Şəkil yeri</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Artboard Əlavə Et</h2>
+            <button id="btnQuickAddArtboard" class="full-btn primary" type="button">+ Yeni Ekran / Artboard</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: UI KOMPONENT KİTABXANASI -->
+        <section id="leftTabComponents" class="panel-tab-content" role="tabpanel">
+          <div class="panel-section sticky-search">
+            <input id="componentSearchInput" class="text-input" type="search" placeholder="Komponent axtar..." aria-label="Komponent axtar">
+          </div>
+          <div id="componentLibraryList" class="component-library-list"></div>
+        </section>
+
+        <!-- TAB 3: LAYLAR VƏ SƏHİFƏLƏR -->
+        <section id="leftTabLayers" class="panel-tab-content" role="tabpanel">
+          <div class="panel-section">
+            <div class="section-header-row">
+              <h2 class="section-heading">Ekranlar (Artboard)</h2>
+              <button id="btnAddArtboardFromLayers" class="mini-btn" type="button" title="Yeni Artboard">+ Əlavə et</button>
+            </div>
+            <div id="artboardList" class="artboard-list"></div>
+          </div>
+
+          <div class="panel-section layers-section">
+            <div class="section-header-row">
+              <h2 class="section-heading">Laylar (Layers)</h2>
+              <span id="layerCountBadge" class="count-badge">0</span>
+            </div>
+            <div id="layersList" class="layers-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: TEXNİKİ RƏSM VƏ MİQYAS SİSTEMİ -->
+        <section id="leftTabDrawing" class="panel-tab-content" role="tabpanel">
+          <div class="panel-section">
+            <h2 class="section-heading">Texniki Rəsm Yüklə</h2>
+            <div id="drawingDropzone" class="dropzone" tabindex="0" role="button" aria-label="Texniki rəsm faylını bura sürükləyin və ya seçin">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p class="dropzone-title">Rəsmi sürükləyib atın</p>
+              <p class="dropzone-sub">PNG, JPG, JPEG, WEBP dəstəklənir</p>
+              <button id="btnPickDrawingFile" class="mini-btn primary" type="button">Fayl seç</button>
+              <input id="drawingFileInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+            </div>
+            <p class="helper-note">Yüklənən texniki rəsm referans təbəqəsi kimi əlavə olunur və orijinal fayl dəyişdirilmir.</p>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Yüklənmiş Rəsmlər</h2>
+            <div id="drawingsList" class="drawings-list"></div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-heading">Ölçü Vahidi və Miqyas</h2>
+            <div class="field-row">
+              <label class="field-label" for="unitSelect">Ölçü vahidi</label>
+              <select id="unitSelect" class="select-input">
+                <option value="px">Piksel (px)</option>
+                <option value="mm">Millimetr (mm)</option>
+                <option value="cm">Santimetr (cm)</option>
+              </select>
+            </div>
+
+            <div class="scale-box">
+              <div class="scale-box-title">Miqyas Kalibrləməsi</div>
+              <div class="field-grid-2">
+                <div class="field-col">
+                  <label class="field-label" for="calPixelInput">Rəsmdə (px)</label>
+                  <input id="calPixelInput" class="num-input" type="number" min="1" step="1" value="200">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="calRealInput">Real ölçü</label>
+                  <input id="calRealInput" class="num-input" type="number" min="0.1" step="0.1" value="100">
+                </div>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="calRealUnit">Real vahid</label>
+                <select id="calRealUnit" class="select-input">
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="px">px</option>
+                </select>
+              </div>
+              <div class="btn-row-2">
+                <button id="btnApplyCalibration" class="mini-btn primary" type="button">Miqyası tətbiq et</button>
+                <button id="btnStartCanvasCalibrate" class="mini-btn" type="button">Xətt çəkərək ölç</button>
+              </div>
+              <div id="scaleSummaryText" class="scale-summary">Aktiv nisbət: 1 px = 1.00 px</div>
+            </div>
+
+            <div class="field-grid-2 mt-sm">
+              <div class="field-col">
+                <label class="field-label" for="gridSizeInput">Grid ölçüsü (px)</label>
+                <input id="gridSizeInput" class="num-input" type="number" min="4" max="128" step="2" value="16">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="columnCountInput">Sütun sayı</label>
+                <input id="columnCountInput" class="num-input" type="number" min="2" max="24" step="1" value="12">
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="checkbox-label">
+                <input id="chkShowColumns" type="checkbox">
+                <span>Sütun şəbəkəsi (Layout Grid)</span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label class="checkbox-label">
+                <input id="chkShowGuides" type="checkbox" checked>
+                <span>Düzləndirmə xətləri (Guides)</span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label class="checkbox-label">
+                <input id="chkShowMeasurements" type="checkbox" checked>
+                <span>Ölçü xətləri və məsafələr</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- MƏRKƏZ: DİZAYN CANVAS VƏ XƏTKEŞLƏR -->
+      <section class="canvas-workspace" aria-label="Dizayn Canvas Sahəsi">
+        <div id="rulerCorner" class="ruler-corner" title="Aktiv ölçü vahidi">px</div>
+        <canvas id="rulerHorizontal" class="ruler-horizontal" height="24"></canvas>
+        <canvas id="rulerVertical" class="ruler-vertical" width="24"></canvas>
+
+        <div id="canvasViewport" class="canvas-viewport" tabindex="0">
+          <div id="canvasWorld" class="canvas-world">
+            <div id="artboardsLayer" class="artboards-layer"></div>
+            <div id="elementsLayer" class="elements-layer"></div>
+            <svg id="guidesOverlay" class="guides-overlay" aria-hidden="true"></svg>
+            <svg id="measureOverlay" class="measure-overlay" aria-hidden="true"></svg>
+          </div>
+
+          <!-- Aktiv alət məlumat banneri (ölçmə / kalibrləmə zamanı) -->
+          <div id="canvasModeBanner" class="canvas-mode-banner hidden" role="status">
+            <span id="canvasModeText">Ölçmə rejimi aktivdir</span>
+            <button id="btnCancelCanvasMode" class="mini-btn" type="button">Bitir</button>
+          </div>
+        </div>
+
+        <!-- Alt Status Paneli -->
+        <footer class="canvas-status-bar">
+          <div class="status-left">
+            <span id="statusCoords" class="status-pill">X: 0, Y: 0 px</span>
+            <span id="statusSelection" class="status-pill">Seçim yoxdur</span>
+            <span id="statusScale" class="status-pill">Miqyas: 1:1</span>
+          </div>
+          <div class="status-right">
+            <span id="statusSaveState" class="status-pill save-ok">Yadda saxlanıldı</span>
+            <button id="btnClearMeasurements" class="status-action-btn" type="button" title="Ölçü xətlərini təmizlə">Ölçüləri təmizlə</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- SAĞ PANEL: PROPERTIES INSPECTOR & PROTOTYPE -->
+      <aside id="rightPanel" class="side-panel right-panel" aria-label="Xüsusiyyətlər Paneli">
+        <div class="panel-tabs" role="tablist">
+          <button class="panel-tab active" data-right-tab="design" role="tab" aria-selected="true" type="button">Dizayn</button>
+          <button class="panel-tab" data-right-tab="prototype" role="tab" aria-selected="false" type="button">Prototip</button>
+        </div>
+
+        <!-- SAĞ TAB 1: DİZAYN XÜSUSİYYƏTLƏRİ -->
+        <section id="rightTabDesign" class="panel-tab-content active" role="tabpanel">
+          <div id="noSelectionState" class="empty-inspector">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+            <p class="empty-title">Element seçilməyib</p>
+            <p class="empty-sub">Parametrləri redaktə etmək üçün canvas üzərində bir element, texniki rəsm və ya artboard seçin.</p>
+          </div>
+
+          <!-- Element Redaktoru -->
+          <div id="elementInspector" class="inspector-content hidden">
+            <div class="panel-section">
+              <div class="inspector-header">
+                <input id="propName" class="text-input name-input" type="text" aria-label="Element adı">
+                <span id="propTypeBadge" class="type-badge">UI</span>
+              </div>
+              <div class="quick-actions-row">
+                <button id="btnPropDuplicate" class="icon-btn" type="button" title="Kopyala (Ctrl+D)" aria-label="Kopyala">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button id="btnPropBringFront" class="icon-btn" type="button" title="Önə gətir" aria-label="Önə gətir">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+                <button id="btnPropSendBack" class="icon-btn" type="button" title="Arxaya göndər" aria-label="Arxaya göndər">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button id="btnPropLock" class="icon-btn" type="button" title="Kilidlə / Aç" aria-label="Kilidlə">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </button>
+                <button id="btnPropDelete" class="icon-btn danger" type="button" title="Sil (Delete)" aria-label="Sil">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Mövqe və Ölçü (<span id="propUnitLabel">px</span>)</h3>
+              <div class="field-grid-2">
+                <div class="field-col">
+                  <label class="field-label" for="propX">X</label>
+                  <input id="propX" class="num-input" type="number" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propY">Y</label>
+                  <input id="propY" class="num-input" type="number" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propW">En (W)</label>
+                  <input id="propW" class="num-input" type="number" min="4" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propH">Hündürlük (H)</label>
+                  <input id="propH" class="num-input" type="number" min="4" step="1">
+                </div>
+              </div>
+              <div class="align-bar" aria-label="Düzləndirmə">
+                <button class="align-btn" data-align="left" type="button" title="Sola düz">⫷</button>
+                <button class="align-btn" data-align="centerH" type="button" title="Üfüqi mərkəz">⫿</button>
+                <button class="align-btn" data-align="right" type="button" title="Sağa düz">⫸</button>
+                <button class="align-btn" data-align="top" type="button" title="Yuxarı düz">⊤</button>
+                <button class="align-btn" data-align="centerV" type="button" title="Şaquli mərkəz">┼</button>
+                <button class="align-btn" data-align="bottom" type="button" title="Aşağı düz">⊥</button>
+              </div>
+            </div>
+
+            <div class="panel-section" id="propContentSection">
+              <h3 class="section-heading">Məzmun və Tipoqrafiya</h3>
+              <div class="field-col">
+                <label class="field-label" for="propText">Mətn</label>
+                <textarea id="propText" class="textarea-input" rows="2"></textarea>
+              </div>
+              <div class="field-grid-2 mt-xs">
+                <div class="field-col">
+                  <label class="field-label" for="propFontSize">Şrift (px)</label>
+                  <input id="propFontSize" class="num-input" type="number" min="8" max="120" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propFontWeight">Qalınlıq</label>
+                  <select id="propFontWeight" class="select-input">
+                    <option value="400">Normal (400)</option>
+                    <option value="500">Orta (500)</option>
+                    <option value="600">Yarımqalın (600)</option>
+                    <option value="700">Qalın (700)</option>
+                    <option value="800">Çox qalın (800)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row mt-xs">
+                <label class="field-label" for="propTextAlign">Mətn düzülüşü</label>
+                <select id="propTextAlign" class="select-input">
+                  <option value="left">Sol</option>
+                  <option value="center">Mərkəz</option>
+                  <option value="right">Sağ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Görünüş və Rənglər</h3>
+              <div class="field-grid-2">
+                <div class="field-col">
+                  <label class="field-label" for="propBgColor">Fon rəngi</label>
+                  <div class="color-input-wrap">
+                    <input id="propBgColor" class="color-picker" type="color">
+                    <input id="propBgHex" class="text-input hex-input" type="text" maxlength="9">
+                  </div>
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propTextColor">Mətn rəngi</label>
+                  <div class="color-input-wrap">
+                    <input id="propTextColor" class="color-picker" type="color">
+                    <input id="propTextHex" class="text-input hex-input" type="text" maxlength="9">
+                  </div>
+                </div>
+              </div>
+              <div class="toggle-row mt-xs">
+                <label class="checkbox-label">
+                  <input id="propBgTransparent" type="checkbox">
+                  <span>Şəffaf fon</span>
+                </label>
+              </div>
+
+              <div class="field-grid-2 mt-xs">
+                <div class="field-col">
+                  <label class="field-label" for="propBorderColor">Sərhəd rəngi</label>
+                  <div class="color-input-wrap">
+                    <input id="propBorderColor" class="color-picker" type="color">
+                    <input id="propBorderHex" class="text-input hex-input" type="text" maxlength="9">
+                  </div>
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propBorderWidth">Sərhəd (px)</label>
+                  <input id="propBorderWidth" class="num-input" type="number" min="0" max="24" step="1">
+                </div>
+              </div>
+
+              <div class="field-grid-2 mt-xs">
+                <div class="field-col">
+                  <label class="field-label" for="propRadius">Radius (px)</label>
+                  <input id="propRadius" class="num-input" type="number" min="0" max="200" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propOpacity">Şəffaflıq (<span id="propOpacityVal">100%</span>)</label>
+                  <input id="propOpacity" class="range-input" type="range" min="0" max="100" step="1" value="100">
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Boşluqlar (Spacing)</h3>
+              <div class="field-grid-2">
+                <div class="field-col">
+                  <label class="field-label" for="propPadding">Padding (px)</label>
+                  <input id="propPadding" class="num-input" type="number" min="0" max="120" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="propMargin">Margin (px)</label>
+                  <input id="propMargin" class="num-input" type="number" min="0" max="120" step="1">
+                </div>
+              </div>
+            </div>
+
+            <div id="propImageActionSection" class="panel-section hidden">
+              <h3 class="section-heading">Şəkil Alətləri</h3>
+              <button id="btnEditSelectedImage" class="full-btn" type="button">Şəkil Redaktorunda Aç (Photoshop)</button>
+            </div>
+          </div>
+
+          <!-- Artboard Redaktoru -->
+          <div id="artboardInspector" class="inspector-content hidden">
+            <div class="panel-section">
+              <h3 class="section-heading">Artboard Parametrləri</h3>
+              <div class="field-col">
+                <label class="field-label" for="abPropName">Ekran adı</label>
+                <input id="abPropName" class="text-input" type="text">
+              </div>
+              <div class="field-col mt-xs">
+                <label class="field-label" for="abPropRole">Ekran növü</label>
+                <select id="abPropRole" class="select-input">
+                  <option value="Home">Home (Ana səhifə)</option>
+                  <option value="About">About (Haqqında)</option>
+                  <option value="Dashboard">Dashboard</option>
+                  <option value="Contact">Contact (Əlaqə)</option>
+                  <option value="Login">Login (Giriş)</option>
+                  <option value="Profile">Profile (Profil)</option>
+                  <option value="Settings">Settings (Tənzimləmələr)</option>
+                  <option value="Custom">Xüsusi ekran</option>
+                </select>
+              </div>
+              <div class="field-grid-2 mt-xs">
+                <div class="field-col">
+                  <label class="field-label" for="abPropW">En (px)</label>
+                  <input id="abPropW" class="num-input" type="number" min="240" max="4000" step="1">
+                </div>
+                <div class="field-col">
+                  <label class="field-label" for="abPropH">Hündürlük (px)</label>
+                  <input id="abPropH" class="num-input" type="number" min="240" max="6000" step="1">
+                </div>
+              </div>
+              <div class="field-col mt-xs">
+                <label class="field-label" for="abPropBg">Fon rəngi</label>
+                <div class="color-input-wrap">
+                  <input id="abPropBg" class="color-picker" type="color">
+                  <input id="abPropBgHex" class="text-input hex-input" type="text" maxlength="9">
+                </div>
+              </div>
+              <div class="btn-row-2 mt-sm">
+                <button id="btnCenterArtboard" class="mini-btn" type="button">Mərkəzləşdir</button>
+                <button id="btnDeleteArtboard" class="mini-btn danger" type="button">Artboard-u sil</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAĞ TAB 2: İNTERAKTİV PROTOTİP KEÇİDLƏRİ -->
+        <section id="rightTabPrototype" class="panel-tab-content" role="tabpanel">
+          <div id="protoNoSelection" class="empty-inspector">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <p class="empty-title">İnteraksiya üçün element seçin</p>
+            <p class="empty-sub">Düyməyə, karta və ya istənilən UI elementinə klik keçidi təyin edərək işlək prototip yaradın.</p>
+          </div>
+
+          <div id="protoInspector" class="inspector-content hidden">
+            <div class="panel-section">
+              <h3 class="section-heading">Klik İnteraksiyası (On Click)</h3>
+              <div class="field-col">
+                <label class="field-label" for="protoActionSelect">Əməliyyat</label>
+                <select id="protoActionSelect" class="select-input">
+                  <option value="none">Yoxdur</option>
+                  <option value="navigate">Ekrana keçid (Navigate to Screen)</option>
+                  <option value="openModal">Modal aç (Open Modal)</option>
+                  <option value="closeModal">Modalı bağla (Close Modal)</option>
+                  <option value="back">Əvvəlki ekrana qayıt (Back)</option>
+                </select>
+              </div>
+              <div id="protoTargetScreenGroup" class="field-col mt-xs hidden">
+                <label class="field-label" for="protoTargetScreen">Hədəf ekran</label>
+                <select id="protoTargetScreen" class="select-input"></select>
+              </div>
+              <div id="protoTargetModalGroup" class="field-col mt-xs hidden">
+                <label class="field-label" for="protoTargetModal">Hədəf Modal elementi</label>
+                <select id="protoTargetModal" class="select-input"></select>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Hover Effekti (Hover State)</h3>
+              <div class="field-col">
+                <label class="field-label" for="protoHoverSelect">Üzərinə gəldikdə</label>
+                <select id="protoHoverSelect" class="select-input">
+                  <option value="none">Yoxdur</option>
+                  <option value="lift">Yuxarı qalxma (Lift)</option>
+                  <option value="scale">Böyümə (Scale)</option>
+                  <option value="glow">Parıltı (Glow)</option>
+                  <option value="dim">Yumşaq şəffaflıq</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Prototip Axını</h3>
+              <div id="protoFlowSummary" class="proto-flow-list"></div>
+              <button id="btnLaunchProtoFromTab" class="full-btn primary mt-sm" type="button">Prototipi Önizləmədə Test Et</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODALLAR VƏ STUDİYA PƏNCƏRƏLƏRİ
+       ========================================================= -->
+
+  <!-- 1. ARTBOARD YARATMA MODALI -->
+  <div id="artboardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="artboardModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="artboardModalTitle" class="modal-title">Yeni Ekran / Artboard Əlavə Et</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="artboardModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-grid-2">
+          <div class="field-col">
+            <label class="field-label" for="newAbName">Ekran adı</label>
+            <input id="newAbName" class="text-input" type="text" value="Yeni Ekran">
+          </div>
+          <div class="field-col">
+            <label class="field-label" for="newAbRole">Səhifə şablonu</label>
+            <select id="newAbRole" class="select-input">
+              <option value="Home">Home</option>
+              <option value="About">About</option>
+              <option value="Dashboard">Dashboard</option>
+              <option value="Contact">Contact</option>
+              <option value="Login">Login</option>
+              <option value="Profile">Profile</option>
+              <option value="Settings">Settings</option>
+              <option value="Custom">Boş ekran</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="sub-heading mt-md">Desktop Ölçüləri</h3>
+        <div class="preset-grid">
+          <button class="preset-btn" data-ab-w="1920" data-ab-h="1080" type="button"><strong>Desktop FHD</strong><span>1920 × 1080</span></button>
+          <button class="preset-btn" data-ab-w="1600" data-ab-h="900" type="button"><strong>Desktop HD+</strong><span>1600 × 900</span></button>
+          <button class="preset-btn active" data-ab-w="1440" data-ab-h="900" type="button"><strong>Desktop Standard</strong><span>1440 × 900</span></button>
+          <button class="preset-btn" data-ab-w="1366" data-ab-h="768" type="button"><strong>Laptop</strong><span>1366 × 768</span></button>
+        </div>
+
+        <h3 class="sub-heading mt-sm">Planşet (Tablet)</h3>
+        <div class="preset-grid">
+          <button class="preset-btn" data-ab-w="1024" data-ab-h="768" type="button"><strong>Tablet Landscape</strong><span>1024 × 768</span></button>
+          <button class="preset-btn" data-ab-w="768" data-ab-h="1024" type="button"><strong>Tablet Portrait</strong><span>768 × 1024</span></button>
+        </div>
+
+        <h3 class="sub-heading mt-sm">Mobil (Mobile)</h3>
+        <div class="preset-grid">
+          <button class="preset-btn" data-ab-w="430" data-ab-h="932" type="button"><strong>Large Phone</strong><span>430 × 932</span></button>
+          <button class="preset-btn" data-ab-w="414" data-ab-h="896" type="button"><strong>Phone Plus</strong><span>414 × 896</span></button>
+          <button class="preset-btn" data-ab-w="390" data-ab-h="844" type="button"><strong>Modern Phone</strong><span>390 × 844</span></button>
+          <button class="preset-btn" data-ab-w="375" data-ab-h="812" type="button"><strong>Compact Phone</strong><span>375 × 812</span></button>
+          <button class="preset-btn" data-ab-w="360" data-ab-h="800" type="button"><strong>Android Std</strong><span>360 × 800</span></button>
+        </div>
+
+        <h3 class="sub-heading mt-sm">Xüsusi Ölçü (Custom)</h3>
+        <div class="field-grid-2">
+          <div class="field-col">
+            <label class="field-label" for="newAbW">En (px)</label>
+            <input id="newAbW" class="num-input" type="number" min="240" max="4000" value="1440">
+          </div>
+          <div class="field-col">
+            <label class="field-label" for="newAbH">Hündürlük (px)</label>
+            <input id="newAbH" class="num-input" type="number" min="240" max="6000" value="900">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="tool-btn" data-close-modal="artboardModal" type="button">Ləğv et</button>
+        <button id="btnConfirmAddArtboard" class="tool-btn btn-primary" type="button">Artboard yarat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. XROMOTOLOGİYA — COLOR THEORY STUDIO MODALI -->
+  <div id="colorStudioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="colorStudioTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <h2 id="colorStudioTitle" class="modal-title">Xromotologiya — Rəng Nəzəriyyəsi Studiyası</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="colorStudioModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body studio-grid-2">
+        <div class="studio-col">
+          <h3 class="sub-heading">Əsas Rəng Seçimi (HEX / RGB / HSL)</h3>
+          <div class="color-studio-picker-row">
+            <input id="csBaseColorPicker" class="color-picker large" type="color" value="#6366f1">
+            <div class="color-format-inputs">
+              <div class="field-col">
+                <label class="field-label" for="csHexInput">HEX</label>
+                <input id="csHexInput" class="text-input" type="text" value="#6366F1">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="csRgbInput">RGB</label>
+                <input id="csRgbInput" class="text-input" type="text" value="rgb(99, 102, 241)">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="csHslInput">HSL</label>
+                <input id="csHslInput" class="text-input" type="text" value="hsl(239, 84%, 67%)">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row mt-sm">
+            <label class="field-label" for="csSchemeSelect">Rəng sxemi (Harmoniya)</label>
+            <select id="csSchemeSelect" class="select-input">
+              <option value="monochromatic">Monoxromatik (Monochromatic)</option>
+              <option value="analogous">Analoq (Analogous)</option>
+              <option value="complementary">Tamamlayıcı (Complementary)</option>
+              <option value="splitComplementary">Bölünmüş tamamlayıcı (Split Complementary)</option>
+              <option value="triadic">Triadik (Triadic)</option>
+              <option value="tetradic">Tetradik (Tetradic)</option>
+            </select>
+          </div>
+
+          <div id="csGeneratedSwatches" class="swatch-grid mt-sm"></div>
+
+          <div class="apply-color-bar mt-sm">
+            <span class="field-label">Seçilmiş elementə tətbiq et:</span>
+            <div class="btn-row-3">
+              <button id="btnApplyColorBg" class="mini-btn primary" type="button">Fon rəngi</button>
+              <button id="btnApplyColorText" class="mini-btn" type="button">Mətn rəngi</button>
+              <button id="btnApplyColorBorder" class="mini-btn" type="button">Sərhəd rəngi</button>
+            </div>
+          </div>
+
+          <h3 class="sub-heading mt-md">Qradient Generatoru</h3>
+          <div class="gradient-controls">
+            <div class="field-grid-3">
+              <div class="field-col">
+                <label class="field-label" for="csGradColor1">Rəng 1</label>
+                <input id="csGradColor1" class="color-picker full" type="color" value="#6366f1">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="csGradColor2">Rəng 2</label>
+                <input id="csGradColor2" class="color-picker full" type="color" value="#ec4899">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="csGradAngle">Bucaq (<span id="csGradAngleVal">135°</span>)</label>
+                <input id="csGradAngle" class="range-input" type="range" min="0" max="360" value="135">
+              </div>
+            </div>
+            <div id="csGradientPreview" class="gradient-preview"></div>
+            <div class="btn-row-2 mt-xs">
+              <button id="btnApplyGradient" class="mini-btn primary" type="button">Elementə tətbiq et</button>
+              <button id="btnCopyGradientCss" class="mini-btn" type="button">CSS kopyala</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-col">
+          <h3 class="sub-heading">WCAG Kontrast Yoxlayıcısı (Contrast Checker)</h3>
+          <div class="contrast-checker-card">
+            <div class="field-grid-2">
+              <div class="field-col">
+                <label class="field-label" for="csContrastText">Mətn rəngi</label>
+                <div class="color-input-wrap">
+                  <input id="csContrastText" class="color-picker" type="color" value="#ffffff">
+                  <input id="csContrastTextHex" class="text-input hex-input" type="text" value="#FFFFFF">
+                </div>
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="csContrastBg">Fon rəngi</label>
+                <div class="color-input-wrap">
+                  <input id="csContrastBg" class="color-picker" type="color" value="#4f46e5">
+                  <input id="csContrastBgHex" class="text-input hex-input" type="text" value="#4F46E5">
+                </div>
+              </div>
+            </div>
+            <div id="csContrastPreviewBox" class="contrast-preview-box">
+              <span class="contrast-sample-lg">Günay Design Studio — Başlıq</span>
+              <span class="contrast-sample-sm">Bu nümunə mətnin oxunaqlılıq və kontrast nisbətini göstərir.</span>
+            </div>
+            <div class="contrast-metrics">
+              <div class="contrast-ratio-badge">
+                <span>Nisbət:</span>
+                <strong id="csContrastRatio">6.29:1</strong>
+              </div>
+              <div class="contrast-badges">
+                <span id="csBadgeAA" class="wcag-badge pass">AA Normal</span>
+                <span id="csBadgeAALarge" class="wcag-badge pass">AA Böyük</span>
+                <span id="csBadgeAAA" class="wcag-badge fail">AAA</span>
+              </div>
+            </div>
+            <p id="csContrastWarning" class="contrast-warning hidden">Xəbərdarlıq: Mətn və fon arasındakı kontrast zəifdir. Oxunaqlılıq üçün daha yüksək kontrast seçin (ən azı 4.5:1).</p>
+          </div>
+
+          <h3 class="sub-heading mt-md">Hazır Rəng Palitraları</h3>
+          <div id="csPresetPalettes" class="preset-palettes-grid"></div>
+
+          <div class="section-header-row mt-md">
+            <h3 class="sub-heading">Yadda Saxlanılan Palitralar</h3>
+            <button id="btnSaveCurrentPalette" class="mini-btn primary" type="button">+ Cari palitranı saxla</button>
+          </div>
+          <div id="csSavedPalettes" class="saved-palettes-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DİZAYNA GİRİŞ — DESIGN PRINCIPLES MODALI -->
+  <div id="designPrinciplesModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="designPrinciplesTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <h2 id="designPrinciplesTitle" class="modal-title">Dizayna Giriş — Prinsiplər və Dizayn Sistemləri</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="designPrinciplesModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="principles-systems-bar">
+          <button id="btnApply8pxGrid" class="tool-btn" type="button">8px Grid tətbiq et</button>
+          <button id="btnApply12ColGrid" class="tool-btn" type="button">12 Sütunlu Layout Grid</button>
+          <button id="btnInsertTypeScale" class="tool-btn" type="button">Tipoqrafiya Şkalası əlavə et</button>
+          <button id="btnInsertSpacingScale" class="tool-btn" type="button">Spacing Sistemi əlavə et</button>
+        </div>
+
+        <div class="principles-tabs-row">
+          <div class="principles-summary">
+            <span>Dizayn yoxlama siyahısı: <strong id="principlesCheckedCount">0 / 10</strong> tamamlandı</span>
+          </div>
+        </div>
+
+        <div id="principlesGrid" class="principles-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ŞƏKİL REDAKTƏ STUDİYASI (PHOTOSHOP KÖMƏKÇİ ALƏTLƏRİ) -->
+  <div id="imageStudioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="imageStudioTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="imageStudioTitle" class="modal-title">Şəkil Redaktə Studiyası</h2>
+          <p class="modal-subtitle">Adobe Photoshop moduluna uyğun əsas şəkil tənzimləmə və filtr alətləri (orijinal şəkil qorunur)</p>
+        </div>
+        <button class="icon-btn modal-close-btn" data-close-modal="imageStudioModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body image-studio-layout">
+        <div class="image-studio-stage">
+          <div class="image-studio-toolbar">
+            <button id="btnIsUploadNew" class="mini-btn primary" type="button">Yeni şəkil yüklə</button>
+            <input id="isFileInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp">
+            <select id="isExistingSelect" class="select-input compact-select" aria-label="Mövcud şəkillərdən seç"></select>
+            <button id="btnIsReset" class="mini-btn" type="button">Orijinala qaytar</button>
+          </div>
+          <div class="image-canvas-wrap">
+            <canvas id="imageStudioCanvas" width="640" height="420"></canvas>
+            <div id="imageStudioEmpty" class="image-studio-empty">
+              <p>Redaktə etmək üçün şəkil yükləyin və ya layihədəki rəsmlərdən seçin.</p>
+            </div>
+          </div>
+          <div id="isImageMeta" class="image-meta-bar">Ölçü: —</div>
+        </div>
+
+        <div class="image-studio-controls">
+          <h3 class="sub-heading">Rəng və İşıq Filtrləri</h3>
+          <div class="slider-field">
+            <label for="isBrightness">Parlaqlıq <span id="isBrightnessVal">100%</span></label>
+            <input id="isBrightness" class="range-input" type="range" min="20" max="200" value="100">
+          </div>
+          <div class="slider-field">
+            <label for="isContrast">Kontrast <span id="isContrastVal">100%</span></label>
+            <input id="isContrast" class="range-input" type="range" min="20" max="200" value="100">
+          </div>
+          <div class="slider-field">
+            <label for="isSaturation">Doyğunluq <span id="isSaturationVal">100%</span></label>
+            <input id="isSaturation" class="range-input" type="range" min="0" max="200" value="100">
+          </div>
+          <div class="slider-field">
+            <label for="isGrayscale">Ağ-qara (Grayscale) <span id="isGrayscaleVal">0%</span></label>
+            <input id="isGrayscale" class="range-input" type="range" min="0" max="100" value="0">
+          </div>
+          <div class="slider-field">
+            <label for="isBlur">Bulanıqlıq (Blur) <span id="isBlurVal">0px</span></label>
+            <input id="isBlur" class="range-input" type="range" min="0" max="16" step="0.5" value="0">
+          </div>
+          <div class="slider-field">
+            <label for="isOpacity">Şəffaflıq <span id="isOpacityVal">100%</span></label>
+            <input id="isOpacity" class="range-input" type="range" min="10" max="100" value="100">
+          </div>
+
+          <h3 class="sub-heading mt-sm">Transformasiya</h3>
+          <div class="btn-row-4">
+            <button id="btnIsRotateLeft" class="mini-btn" type="button" title="90° sola çevir">↺ -90°</button>
+            <button id="btnIsRotateRight" class="mini-btn" type="button" title="90° sağa çevir">↻ +90°</button>
+            <button id="btnIsFlipH" class="mini-btn" type="button" title="Üfüqi çevir">⇄ Üfüqi</button>
+            <button id="btnIsFlipV" class="mini-btn" type="button" title="Şaquli çevir">⇅ Şaquli</button>
+          </div>
+
+          <h3 class="sub-heading mt-sm">Kəsmə (Crop %) və Ölçü (Resize)</h3>
+          <div class="field-grid-2">
+            <div class="field-col">
+              <label class="field-label" for="isCropX">Kəsmə Sol (%)</label>
+              <input id="isCropX" class="num-input" type="number" min="0" max="80" value="0">
+            </div>
+            <div class="field-col">
+              <label class="field-label" for="isCropY">Kəsmə Üst (%)</label>
+              <input id="isCropY" class="num-input" type="number" min="0" max="80" value="0">
+            </div>
+            <div class="field-col">
+              <label class="field-label" for="isCropW">En (%)</label>
+              <input id="isCropW" class="num-input" type="number" min="10" max="100" value="100">
+            </div>
+            <div class="field-col">
+              <label class="field-label" for="isCropH">Hündürlük (%)</label>
+              <input id="isCropH" class="num-input" type="number" min="10" max="100" value="100">
+            </div>
+          </div>
+          <div class="field-grid-2 mt-xs">
+            <div class="field-col">
+              <label class="field-label" for="isResizeW">Çıxış Eni (px)</label>
+              <input id="isResizeW" class="num-input" type="number" min="32" max="2400" value="640">
+            </div>
+            <div class="field-col">
+              <label class="field-label" for="isResizeH">Çıxış Hünd. (px)</label>
+              <input id="isResizeH" class="num-input" type="number" min="32" max="2400" value="420">
+            </div>
+          </div>
+
+          <div class="btn-row-2 mt-md">
+            <button id="btnIsApplyToCanvas" class="tool-btn btn-primary" type="button">Canvas-a yerləşdir</button>
+            <button id="btnIsExportPng" class="tool-btn" type="button">PNG ixrac et</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. LAYİHƏ İDARƏETMƏ MODALI -->
+  <div id="projectsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="projectsModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="projectsModalTitle" class="modal-title">Layihələr — Günay Design Studio</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="projectsModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="new-project-bar">
+          <input id="newProjectNameInput" class="text-input" type="text" placeholder="Yeni layihə adı...">
+          <input id="newProjectDescInput" class="text-input" type="text" placeholder="Qısa təsvir...">
+          <button id="btnCreateProjectConfirm" class="tool-btn btn-primary" type="button">+ Yarat</button>
+        </div>
+        <div class="projects-import-row">
+          <button id="btnImportJsonFromProjects" class="mini-btn" type="button">JSON layihə idxal et</button>
+          <input id="jsonImportInput" class="sr-only" type="file" accept="application/json,.json">
+        </div>
+        <div id="projectsList" class="projects-list mt-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. İXRAC MODALI (PNG / SVG / JSON) -->
+  <div id="exportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="exportModalTitle" class="modal-title">Dizaynı İxrac Et</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="exportModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-col">
+          <label class="field-label" for="exportScopeSelect">İxrac sahəsi</label>
+          <select id="exportScopeSelect" class="select-input">
+            <option value="artboard">Aktiv Artboard</option>
+            <option value="full">Tam Canvas (bütün artboard-lar)</option>
+            <option value="selected">Seçilmiş Element</option>
+          </select>
+        </div>
+
+        <div class="export-cards-grid mt-md">
+          <button id="btnExportPNG" class="export-card" type="button">
+            <strong>PNG Şəkil</strong>
+            <span>Yüksək keyfiyyətli rastr görüntü (2x)</span>
+          </button>
+          <button id="btnExportSVG" class="export-card" type="button">
+            <strong>SVG Vektor</strong>
+            <span>Ölçülənə bilən vektor qrafika</span>
+          </button>
+          <button id="btnExportJSON" class="export-card" type="button">
+            <strong>JSON Layihə</strong>
+            <span>Tam layihə ehtiyat nüsxəsi və köçürmə</span>
+          </button>
+          <button id="btnImportJSONModal" class="export-card" type="button">
+            <strong>JSON İdxal Et</strong>
+            <span>Əvvəl saxlanmış layihəni geri yüklə</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. TEMA VƏ TƏNZİMLƏMƏLƏR MODALI -->
+  <div id="themeStudioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="themeStudioTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="themeStudioTitle" class="modal-title">Tema Studiyası və Tənzimləmələr</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="themeStudioModal" type="button" aria-label="Bağla">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="sub-heading">6 Professional Studiya Teması</h3>
+        <div id="themeCardsGrid" class="theme-cards-grid mt-xs">
+          <button class="theme-card" data-theme-choice="light" type="button">
+            <div class="theme-preview theme-prev-light"><span></span><span></span><span></span></div>
+            <strong>Light</strong>
+            <span>Açıq minimalist studiya</span>
+          </button>
+          <button class="theme-card" data-theme-choice="obsidian" type="button">
+            <div class="theme-preview theme-prev-obsidian"><span></span><span></span><span></span></div>
+            <strong>Obsidian</strong>
+            <span>Tünd qrafit fokus</span>
+          </button>
+          <button class="theme-card" data-theme-choice="midnight" type="button">
+            <div class="theme-preview theme-prev-midnight"><span></span><span></span><span></span></div>
+            <strong>Midnight</strong>
+            <span>Dərin gecə göyü</span>
+          </button>
+          <button class="theme-card" data-theme-choice="emerald" type="button">
+            <div class="theme-preview theme-prev-emerald"><span></span><span></span><span></span></div>
+            <strong>Emerald</strong>
+            <span>Zümrüd yaradıcı palitra</span>
+          </button>
+          <button class="theme-card" data-theme-choice="lavender" type="button">
+            <div class="theme-preview theme-prev-lavender"><span></span><span></span><span></span></div>
+            <strong>Lavender</strong>
+            <span>Zərif lavanda atmosferi</span>
+          </button>
+          <button class="theme-card" data-theme-choice="rose" type="button">
+            <div class="theme-preview theme-prev-rose"><span></span><span></span><span></span></div>
+            <strong>Rose</strong>
+            <span>Müasir qızılgül aksenti</span>
+          </button>
+        </div>
+
+        <div class="settings-divider"></div>
+        <h3 class="sub-heading">Performans və Animasiyalar</h3>
+        <div class="toggle-row">
+          <label class="checkbox-label">
+            <input id="chkEnableAnimations" type="checkbox" checked>
+            <span>İnterfeys animasiyalarını aktiv et</span>
+          </label>
+        </div>
+        <p class="helper-note">Brauzerdə "prefers-reduced-motion" aktivdirsə animasiyalar avtomatik azaldılır.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. İNTERAKTİV PROTOTİP VƏ RESPONSIVE ÖNİZLƏMƏ OVERLAY -->
+  <div id="previewOverlay" class="preview-overlay hidden" role="dialog" aria-modal="true" aria-label="İnteraktiv Prototip Önizləməsi">
+    <header class="preview-bar">
+      <div class="preview-bar-left">
+        <button id="btnPreviewBack" class="mini-btn" type="button" disabled>← Geri</button>
+        <select id="previewScreenSelect" class="select-input compact-select" aria-label="Aktiv ekran"></select>
+        <span id="previewBreakpointBadge" class="breakpoint-badge">Desktop · 1440px</span>
+      </div>
+      <div class="preview-device-switcher" role="group" aria-label="Cihaz ölçüsü">
+        <button class="device-btn active" data-preview-device="desktop" type="button">Desktop</button>
+        <button class="device-btn" data-preview-device="laptop" type="button">Laptop</button>
+        <button class="device-btn" data-preview-device="tablet" type="button">Tablet</button>
+        <button class="device-btn" data-preview-device="mobile" type="button">Mobile</button>
+      </div>
+      <div class="preview-bar-right">
+        <button id="btnPreviewHints" class="mini-btn" type="button">Klik sahələrini göstər</button>
+        <button id="btnClosePreview" class="tool-btn btn-primary" type="button">Redaktora qayıt</button>
+      </div>
+    </header>
+    <div id="previewStageWrap" class="preview-stage-wrap">
+      <div id="previewDeviceFrame" class="preview-device-frame device-desktop">
+        <div id="previewScreenCanvas" class="preview-screen-canvas"></div>
+        <div id="previewModalBackdrop" class="preview-modal-backdrop hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildiriş Konteyneri -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
